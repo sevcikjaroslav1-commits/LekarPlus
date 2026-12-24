@@ -67,6 +67,9 @@ class Town(val name: String, val pos: Pos)
 object App {
     var places by mutableStateOf<List<Place>>(emptyList())
         private set
+    /** Lekárne z rozpisu e-VÚC, ktoré v zozname z mapy chýbajú (poloha podľa adresy). */
+    private var base: List<Place> = emptyList()
+    private var extra: List<Place> = emptyList()
     var towns by mutableStateOf<List<Town>>(emptyList())
         private set
     var duties by mutableStateOf<Map<String, List<Duty>>>(emptyMap())
@@ -114,7 +117,7 @@ object App {
     suspend fun load(ctx: Context) {
         if (places.isEmpty()) {
             withContext(Dispatchers.IO) { newest(ctx, PLACES)?.let { runCatching { parsePlaces(it) }.getOrNull() } }?.let { show(it) }
-            withContext(Dispatchers.IO) { newest(ctx, DUTY)?.let { runCatching { parseDuty(it) }.getOrNull() } }?.let { (u, d) -> dutyUpdated = u; duties = d }
+            withContext(Dispatchers.IO) { newest(ctx, DUTY)?.let { runCatching { parseDuty(it) }.getOrNull() } }?.let { showDuty(it) }
         }
         refresh(ctx)
     }
@@ -132,10 +135,9 @@ object App {
         val sp = sp(ctx)
         val now = System.currentTimeMillis()
         if (now - sp.getLong("checkedDuty", 0) > 3 * 3600_000L) {
-            download(DUTY, ctx) { t -> parseDuty(t).takeIf { it.first >= dutyUpdated } }?.let { (u, d) ->
+            download(DUTY, ctx) { t -> parseDuty(t).takeIf { it.updated >= dutyUpdated } }?.let {
                 sp.edit().putLong("checkedDuty", now).apply()
-                dutyUpdated = u
-                duties = d
+                showDuty(it)
             }
         }
         if (now - sp.getLong("checked", 0) > 24 * 3600_000L) {
@@ -171,7 +173,20 @@ object App {
         updated = d.updated
         if ('@' in d.contact) contact = d.contact
         towns = d.towns
-        places = d.places
+        base = d.places
+        merge()
+    }
+
+    private fun showDuty(d: DutyData) {
+        dutyUpdated = d.updated
+        extra = d.places
+        duties = d.duties
+        merge()
+    }
+
+    private fun merge() {
+        val known = base.mapTo(HashSet()) { it.id }
+        places = base + extra.filter { it.id !in known }
     }
 
     private fun parsePlaces(text: String): Parsed {
@@ -182,20 +197,24 @@ object App {
             o.optString("contact"),
             o.optString("updated"),
             (0 until t.length()).map { i -> t.getJSONArray(i).let { Town(it.getString(0), Pos(it.getDouble(1), it.getDouble(2))) } },
-            (0 until items.length()).map { i ->
-                items.getJSONObject(i).let {
-                    val h = it.optString("h")
-                    Place(it.getString("id"), it.optString("n"), Pos(it.getDouble("la"), it.getDouble("lo")), it.optString("c"),
-                        it.optString("a"), it.optString("k"), it.optString("p"), it.optString("w"),
-                        runCatching { Hours.parse(h) }.getOrNull(), h,
-                        if (it.optString("t") == "h") Kind.HOSPITAL else Kind.PHARMACY, it.optInt("e") == 1, it.optInt("u") == 1)
-                }
-            }
+            readPlaces(items)
         )
     }
 
-    /** {"updated": "...", "items": [{"id": "n123", "d": "2026-12-24", "f": 720, "t": 1200}, ...]} */
-    private fun parseDuty(text: String): Pair<String, Map<String, List<Duty>>> {
+    private fun readPlaces(items: JSONArray): List<Place> = (0 until items.length()).map { i ->
+        items.getJSONObject(i).let {
+            val h = it.optString("h")
+            Place(it.getString("id"), it.optString("n"), Pos(it.getDouble("la"), it.getDouble("lo")), it.optString("c"),
+                it.optString("a"), it.optString("k"), it.optString("p"), it.optString("w"),
+                runCatching { Hours.parse(h) }.getOrNull(), h,
+                if (it.optString("t") == "h") Kind.HOSPITAL else Kind.PHARMACY, it.optInt("e") == 1, it.optInt("u") == 1)
+        }
+    }
+
+    private class DutyData(val updated: String, val places: List<Place>, val duties: Map<String, List<Duty>>)
+
+    /** {"updated": "...", "places": [...], "items": [{"id": "n123", "d": "2026-12-24", "f": 720, "t": 1200}, ...]} */
+    private fun parseDuty(text: String): DutyData {
         val o = JSONObject(text)
         val a = o.getJSONArray("items")
         val m = HashMap<String, MutableList<Duty>>()
@@ -206,7 +225,7 @@ object App {
             runCatching { Duty(LocalDate.parse(x.getString("d")), x.getInt("f"), x.getInt("t")) }.getOrNull()?.let { m.getOrPut(id) { mutableListOf() } += it }
         }
         m.values.forEach { l -> l.sortWith(compareBy({ it.date }, { it.from })) }
-        return o.optString("updated") to m
+        return DutyData(o.optString("updated"), runCatching { readPlaces(o.optJSONArray("places") ?: JSONArray()) }.getOrDefault(emptyList()), m)
     }
 
     fun start(ctx: Context) {
