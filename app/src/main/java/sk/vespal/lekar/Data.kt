@@ -270,7 +270,7 @@ object App {
     }
 
     /** 0 = má službu teraz, 1 = služba neskôr dnes, 2 = otvorené, 3 = ostatné. */
-    fun rank(v: Place, now: LocalDateTime): Int = when {
+    fun rank(v: Place, now: LocalDateTime): Int = if (!v.isPharmacy) 0 else when {
         v.dutyNow(now) != null || v.hours?.nonstop == true -> 0
         v.dutyToday(now) != null -> 1
         v.openNow(now) -> 2

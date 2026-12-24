@@ -30,7 +30,7 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Call
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.NearMe
-import androidx.compose.material.icons.rounded.NightsStay
+import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -309,7 +309,7 @@ fun DetailScreen(v: Place) {
             if (v.isPharmacy && v.duties.any { !it.date.isBefore(now.toLocalDate()) }) Card {
                 Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                        Icon(Icons.Rounded.NightsStay, null, tint = C.Indigo, modifier = Modifier.size(20.dp))
+                        Icon(Icons.Rounded.Bedtime, null, tint = C.Indigo, modifier = Modifier.size(20.dp))
                         Heading(tr("Pohotovosť", "Duty hours"))
                     }
                     v.duties.filter { !it.date.isBefore(now.toLocalDate()) }.take(7).forEach { d ->

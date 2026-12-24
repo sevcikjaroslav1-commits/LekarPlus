@@ -74,7 +74,7 @@ def fold(t):
 COMMON = set("""lekaren lekarne pharmacy apotheke apoteka nemocnica nemocnice hospital fakultna univerzitna vseobecna
 poliklinika centrum center pre s r o sro spol a v na pri the dr ph phd mudr pharmdr sukromna statna""".split())
 NOT_PLACE = re.compile(r"veterin|zverolek|vydajna zdrav|zdravotnick(e|ych) pomoc|ortopedick|optik|distrib|velkoobchod|sklad|e-?shop|laborat|"
-                       r"\bskola|fakulta|kancelar|pobocka zp|poistov|dovera|union|parkovisk|kaviaren|bufet|kvetinar|kozmetik|masaz")
+                       r"\bskola|fakulta|kancelar|pobocka zp|poistov|dovera|union|parkovisk|kaviaren|bufet|kvetinar|kozmetik|masaz|\(bus\)|zastavk|autobus|hotel")
 
 
 def words(v):

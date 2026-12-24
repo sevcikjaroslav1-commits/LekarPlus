@@ -24,7 +24,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.List
 import androidx.compose.material.icons.outlined.FavoriteBorder
-import androidx.compose.material.icons.outlined.NightsStay
+import androidx.compose.material.icons.outlined.Bedtime
 import androidx.compose.material.icons.rounded.Map
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -159,7 +159,7 @@ private fun BottomNav(current: Tab, onSelect: (Tab) -> Unit) {
         Row(Modifier.fillMaxWidth().height(64.dp)) {
             NavItem(Icons.Rounded.Map, tr("Mapa", "Map"), current == Tab.MAP) { onSelect(Tab.MAP) }
             NavItem(Icons.AutoMirrored.Rounded.List, tr("Zoznam", "List"), current == Tab.ALL) { onSelect(Tab.ALL) }
-            NavItem(Icons.Outlined.NightsStay, tr("Pohotovosť", "On duty"), current == Tab.EMERGENCY, C.Indigo) { onSelect(Tab.EMERGENCY) }
+            NavItem(Icons.Outlined.Bedtime, tr("Pohotovosť", "On duty"), current == Tab.EMERGENCY, C.Indigo) { onSelect(Tab.EMERGENCY) }
             NavItem(Icons.Outlined.FavoriteBorder, tr("Obľúbené", "Saved"), current == Tab.FAV) { onSelect(Tab.FAV) }
         }
     }

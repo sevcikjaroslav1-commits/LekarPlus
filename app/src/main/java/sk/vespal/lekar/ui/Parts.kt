@@ -24,7 +24,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Call
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.NearMe
-import androidx.compose.material.icons.rounded.NightsStay
+import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -149,7 +149,7 @@ fun StatusPills(v: Place, now: LocalDateTime) {
     val s = status(v, now)
     val dist = App.dist(v)?.let { " • " + km(it) } ?: ""
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-        Pill(s.text + dist, Color.White, if (s.moon) C.Indigo else s.fg, if (s.moon) Icons.Rounded.NightsStay else null)
+        Pill(s.text + dist, Color.White, if (s.moon) C.Indigo else s.fg, if (s.moon) Icons.Rounded.Bedtime else null)
         if (v.unsure) Pill(tr("Over telefonicky", "Call to check"), Color(0xFFFFF0D6), Color(0xFF7A4B00))
     }
 }
@@ -273,7 +273,7 @@ fun StatusLine(v: Place, now: LocalDateTime) {
     val s = status(v, now)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            if (s.moon) Icon(Icons.Rounded.NightsStay, null, tint = C.Indigo, modifier = Modifier.size(14.dp))
+            if (s.moon) Icon(Icons.Rounded.Bedtime, null, tint = C.Indigo, modifier = Modifier.size(14.dp))
             else Box(Modifier.size(8.dp).background(s.dot ?: C.Muted, CircleShape))
             Text(" " + s.text, color = s.fg, fontSize = 13.sp, fontWeight = if (s.moon) FontWeight.SemiBold else FontWeight.Medium, maxLines = 1)
         }

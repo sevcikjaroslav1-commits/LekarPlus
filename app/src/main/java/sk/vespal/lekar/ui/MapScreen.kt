@@ -101,12 +101,12 @@ fun MapScreen() {
                 if (kind == Kind.PHARMACY) {
                     Chip(tr("Otvorené", "Open"), App.onlyOpen, Color(0xFF1FAE7E)) { App.onlyOpen = it }
                     Chip(tr("Pohotovosť", "On duty"), App.onlyDuty, C.Indigo, C.Indigo) { App.onlyDuty = it }
-                    Chip(tr("Nonstop", "24/7"), App.onlyNonstop, C.Indigo, C.Indigo) { App.onlyNonstop = it }
+                    Chip("24/7", App.onlyNonstop, C.Indigo, C.Indigo) { App.onlyNonstop = it }
                 } else {
                     Chip(tr("Urgentný príjem", "Emergency dept."), App.onlyEr, Color(0xFFD1453B), C.Blue) { App.onlyEr = it }
                 }
             }
-            Text(count(shown.size, kind), color = C.Muted, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.End, maxLines = 1)
+            if (kind == Kind.HOSPITAL) Text(count(shown.size, kind), color = C.Muted, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.End, maxLines = 1)
         }
         LazyColumn(
             Modifier.fillMaxWidth().weight(1f), state = listState,

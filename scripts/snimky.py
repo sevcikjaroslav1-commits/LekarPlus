@@ -50,7 +50,7 @@ for i in range(6):
     adb("emu", "geo", "fix", "18.630", "48.775"); time.sleep(3)
 time.sleep(20)
 shot("1-mapa-lekarne")
-tap("Pohotovosť"); shot("2-pohotovost")
+tap("Pohotovosť", last=True); shot("2-pohotovost")
 tap("Zoznam"); shot("3-zoznam")
 tap("Nemocnice"); shot("3b-zoznam-nemocnice")
 tap("Obľúbené"); shot("4-oblubene")
