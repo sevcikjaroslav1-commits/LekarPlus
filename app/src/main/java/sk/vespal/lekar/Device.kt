@@ -97,13 +97,13 @@ object Device {
     fun web(ctx: Context, url: String) = open(ctx, Intent(Intent.ACTION_VIEW, Uri.parse(url)))
 
     fun report(ctx: Context, v: Place?) {
-        val subject = if (v != null) "Lekár+: oprava – ${v.name} (${v.id})" else "Lekár+: chýbajúca lekáreň alebo nemocnica"
+        val subject = if (v != null) "Lekár: oprava – ${v.name} (${v.id})" else "Lekár: chýbajúca lekáreň alebo nemocnica"
         val body = if (v != null) "${v.name}\n${v.address}\n\nČo je nesprávne:\n" else "Názov:\nAdresa:\nTelefón:\nOtváracie hodiny:\n"
         open(ctx, Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:${App.contact}?subject=${Uri.encode(subject)}&body=${Uri.encode(body)}")))
     }
 
     fun locationDenied(ctx: Context) = toast(
-        ctx, tr("Poloha je zakázaná. Povolíš ju v nastaveniach telefónu pri aplikácii Lekár+.", "Location is blocked. Allow it for Lekár+ in phone settings.")
+        ctx, tr("Poloha je zakázaná. Povolíš ju v nastaveniach telefónu pri aplikácii Lekár.", "Location is blocked. Allow it for Lekár in phone settings.")
     )
 
     fun openSettings(ctx: Context) = open(

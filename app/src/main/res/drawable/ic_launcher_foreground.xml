@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Lekár+: biele L a červený plus na zelenom pozadí -->
+<!-- Lekár: zelený špendlík s bielym kruhom a červeným krížom -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:pathData="M40,33 L40,73 L62,73" android:strokeColor="#FFFFFF" android:strokeWidth="9"
-        android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" />
-    <path android:pathData="M68,30 L68,53 M56.5,41.5 L79.5,41.5" android:strokeColor="#F43F5E" android:strokeWidth="8.5"
-        android:strokeLineCap="round" android:fillColor="#00000000" />
+    <group android:translateX="18" android:translateY="18" android:scaleX="0.72" android:scaleY="0.72">
+        <path android:pathData="M30,83 a20,5 0 1,0 40,0 a20,5 0 1,0 -40,0z" android:fillColor="#2E0B7F5C" />
+        <path android:pathData="M50,12C34.5,12 23,23.6 23,38.6C23,56 41,67.5 50,82C59,67.5 77,56 77,38.6C77,23.6 65.5,12 50,12z" android:fillColor="#0B7F5C" />
+        <path android:pathData="M33,38.5a17,17 0 1,0 34,0a17,17 0 1,0 -34,0z" android:fillColor="#FFFFFF" />
+        <path android:pathData="M46,27h8v7.5h7.5v8H54V50h-8v-7.5h-7.5v-8H46z" android:fillColor="#F43F5E" />
+    </group>
 </vector>

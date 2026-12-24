@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo v apke: ikona aj so svetlým podkladom -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp" android:height="100dp" android:viewportWidth="100" android:viewportHeight="100">
+    <path android:pathData="M23,0h54a23,23 0 0 1 23,23v54a23,23 0 0 1 -23,23h-54a23,23 0 0 1 -23,-23v-54a23,23 0 0 1 23,-23z" android:fillColor="#E3F4EC" />
+    <path android:pathData="M30,83 a20,5 0 1,0 40,0 a20,5 0 1,0 -40,0z" android:fillColor="#2E0B7F5C" />
+    <path android:pathData="M50,12C34.5,12 23,23.6 23,38.6C23,56 41,67.5 50,82C59,67.5 77,56 77,38.6C77,23.6 65.5,12 50,12z" android:fillColor="#0B7F5C" />
+    <path android:pathData="M33,38.5a17,17 0 1,0 34,0a17,17 0 1,0 -34,0z" android:fillColor="#FFFFFF" />
+    <path android:pathData="M46,27h8v7.5h7.5v8H54V50h-8v-7.5h-7.5v-8H46z" android:fillColor="#F43F5E" />
+</vector>

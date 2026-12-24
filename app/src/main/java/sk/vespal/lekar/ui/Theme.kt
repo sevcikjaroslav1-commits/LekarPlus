@@ -19,7 +19,7 @@ object C {
     val Divider = Color(0xFFE1E6EE)
     val Text = Color(0xFF1B2230)
     val Muted = Color(0xFF556073)
-    // Lekár+: zelená lekární, modrá nemocníc, tmavomodrá (indigo) pohotovosti
+    // Lekár: zelená lekární, modrá nemocníc, tmavomodrá (indigo) pohotovosti
     val Teal = Color(0xFF0B7F5C)
     val TealDark = Color(0xFF075E44)
     val Accent = Color(0xFF12A06F)

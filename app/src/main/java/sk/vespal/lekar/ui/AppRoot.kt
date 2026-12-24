@@ -45,9 +45,6 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -129,10 +126,7 @@ private fun Welcome() {
         Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 Logo(150.dp)
-                Text(
-                    buildAnnotatedString { append("Lekár"); withStyle(SpanStyle(color = C.Plus)) { append("+") } },
-                    color = C.Text, fontSize = 52.sp, fontWeight = FontWeight.ExtraBold
-                )
+                Text("Lekár", color = C.Text, fontSize = 52.sp, fontWeight = FontWeight.ExtraBold)
                 Text(tr("Lekárne a nemocnice v okolí", "Pharmacies and hospitals nearby"), color = C.Muted, fontSize = 18.sp, textAlign = TextAlign.Center)
             }
         }

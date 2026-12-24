@@ -1,6 +1,9 @@
 package sk.vespal.lekar.ui
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.ui.res.painterResource
+import sk.vespal.lekar.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -344,19 +347,10 @@ fun KindSwitch(modifier: Modifier = Modifier) {
     }
 }
 
-/** Logo Lekár+: zelený štvorec, biele L a červený plus. */
+/** Logo Lekár: zelený špendlík s krížom na svetlom podklade. */
 @Composable
 fun Logo(size: Dp, modifier: Modifier = Modifier) {
-    Canvas(modifier.size(size)) {
-        val s = this.size.minDimension
-        drawRoundRect(C.Teal, size = Size(s, s), cornerRadius = CornerRadius(s * 0.25f))
-        val w = s * 0.125f
-        drawLine(Color.White, Offset(s * 0.29f, s * 0.23f), Offset(s * 0.29f, s * 0.73f), w, StrokeCap.Round)
-        drawLine(Color.White, Offset(s * 0.29f, s * 0.73f), Offset(s * 0.58f, s * 0.73f), w, StrokeCap.Round)
-        val p = s * 0.115f
-        drawLine(C.Plus, Offset(s * 0.70f, s * 0.19f), Offset(s * 0.70f, s * 0.48f), p, StrokeCap.Round)
-        drawLine(C.Plus, Offset(s * 0.555f, s * 0.335f), Offset(s * 0.845f, s * 0.335f), p, StrokeCap.Round)
-    }
+    Image(painterResource(R.drawable.logo), "Lekár", modifier.size(size))
 }
 
 @Composable

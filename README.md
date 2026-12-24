@@ -1,4 +1,4 @@
-# Lekár+
+# Lekár
 
 Lekárne a nemocnice na Slovensku v okolí podľa GPS (20 / 50 / 100 km) alebo na celom Slovensku. Lekárne s pohotovosťou podľa rozpisov e-VÚC, nemocnice s urgentným príjmom, tlačidlá Volať a Trasa, 155 a 112.
 
