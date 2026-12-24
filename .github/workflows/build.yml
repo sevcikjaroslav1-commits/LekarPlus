@@ -1,0 +1,98 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - id: tyzden
+        run: echo "w=$(date +%G-%V)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: ~/osm
+          key: osm-${{ steps.tyzden.outputs.w }}
+
+      - name: Aktualizovať zoznam lekární a nemocníc z OpenStreetMap
+        run: |
+          if python3 -c "import json,datetime as d;u=json.load(open('app/src/main/assets/miesta.json'))['updated'];exit(not(u and (d.date.today()-d.date.fromisoformat(u)).days<7))"; then
+            echo "Zoznam je čerstvý."; exit 0
+          fi
+          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool && pip install -q --break-system-packages overturemaps
+          timeout 900 python3 scripts/stiahni_miesta.py || echo "::warning::Zoznam sa nepodarilo obnoviť, použije sa uložený."
+
+      - name: Skontrolovať zoznam
+        run: |
+          python3 -c "import json;n=len(json.load(open('app/src/main/assets/miesta.json'))['items']);print('Miest:',n);assert n>300"
+
+      - name: Uložiť zoznam do repozitára
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/src/main/assets/miesta.json
+          git diff --cached --quiet || (git commit -m "Aktualizácia zoznamu lekární a nemocníc [skip ci]" && git push) || true
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.13"
+
+      - name: Pohotovosti lekární (e-VÚC)
+        run: |
+          timeout 600 python3 scripts/stiahni_pohotovosti.py || echo "::warning::Pohotovosti sa nepodarilo obnoviť, použije sa uložený rozpis."
+          git add app/src/main/assets/pohotovosti.json
+          git diff --cached --quiet || (git commit -m "Pohotovosti lekární [skip ci]" && git push) || true
+
+      - name: Testy
+        run: gradle :app:testDebugUnitTest --stacktrace
+
+      - name: Zostaviť rýchle APK (na inštaláciu do telefónu)
+        run: |
+          gradle :app:assemblePhone --stacktrace
+          cp app/build/outputs/apk/phone/app-phone.apk LekarPlus-${{ github.run_number }}-telefon.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LekarPlus-telefon-apk
+          path: LekarPlus-${{ github.run_number }}-telefon.apk
+
+      - name: Zostaviť podpísaný AAB pre Google Play
+        if: env.KEYSTORE_BASE64 != ''
+        env:
+          ZVL_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          ZVL_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          ZVL_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          export ZVL_KEYSTORE="$RUNNER_TEMP/upload.jks"
+          gradle :app:bundleRelease --stacktrace
+          cp app/build/outputs/bundle/release/app-release.aab LekarPlus-${{ github.run_number }}.aab
+
+      - name: Zverejniť v Releases (stiahnutie priamo do telefónu)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Lekár+ 1.0.${{ github.run_number }}
+          make_latest: true
+          body: |
+            Nainštaluj **LekarPlus-${{ github.run_number }}-telefon.apk** do telefónu.
+            Súbor .aab (ak je priložený) je pre Google Play Console.
+          files: |
+            LekarPlus-${{ github.run_number }}-telefon.apk
+            LekarPlus-${{ github.run_number }}.aab
+          fail_on_unmatched_files: false

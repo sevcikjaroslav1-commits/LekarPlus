@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lekár+: biele L a červený plus na zelenom pozadí -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M40,33 L40,73 L62,73" android:strokeColor="#FFFFFF" android:strokeWidth="9"
+        android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" />
+    <path android:pathData="M68,30 L68,53 M56.5,41.5 L79.5,41.5" android:strokeColor="#F43F5E" android:strokeWidth="8.5"
+        android:strokeLineCap="round" android:fillColor="#00000000" />
+</vector>

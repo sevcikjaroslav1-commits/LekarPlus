@@ -1,0 +1,27 @@
+name: Prieskum e-VÚC
+
+# Jednorazovo uloží ukážky stránok e-VÚC do vetvy prieskum (na napísanie čítačky rozpisov).
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths: [ ".github/workflows/prieskum.yml" ]
+
+permissions:
+  contents: write
+
+jobs:
+  prieskum:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          mkdir p && cd p
+          get() { curl -sSL -A "LekarPlus-app/1.0 (VESPAL s. r. o.)" --max-time 60 -o "$1" "$2"; echo "$1 $(wc -c < "$1")"; }
+          get tsk.html "https://www.e-vuc.sk/tsk/zdravotnictvo/lekarenska-pohotovostna-sluzba-v-tsk.html?page_id=197"
+          get tsk-prievidza.html "https://www.e-vuc.sk/tsk/zdravotnictvo/lekarenska-pohotovostna-sluzba-v-tsk.html?page_id=197&okres=Okres+Prievidza"
+          get bsk.html "https://www.e-vuc.sk/bsk/zdravotnictvo/lekarenska-pohotovostna-sluzba-v-bsk.html?page_id=51147"
+          get ksk.html "https://www.e-vuc.sk/ksk/lekarenska-pohotovostna-sluzba-v-ksk.html?page_id=87105"
+          get tsk-lekarne.html "https://www.e-vuc.sk/tsk/zdravotnictvo/lekarne-a-vydajne-zp.html?page_id=420"
+          git init -q && git checkout -q -b prieskum && git add . 
+          git -c user.name=bot -c user.email=bot@example.com commit -qm "Ukážky e-VÚC"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" prieskum

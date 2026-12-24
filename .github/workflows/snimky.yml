@@ -1,0 +1,45 @@
+name: Snímky obrazoviek
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Build APK"]
+    types: [completed]
+
+permissions:
+  contents: write
+
+jobs:
+  snimky:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - name: Stiahnuť posledné APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download --pattern '*-telefon.apk' --output app.apk
+      - name: Povoliť KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            adb install -r app.apk
+            python3 scripts/snimky.py
+      - name: Uložiť do vetvy snimky
+        if: always()
+        run: |
+          cp -r snimky /tmp/snimky
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan snimky && git rm -rfq --cached . && git clean -fdxq
+          cp /tmp/snimky/* . && git add . && git commit -qm "Snímky obrazoviek" && git push -f origin snimky
