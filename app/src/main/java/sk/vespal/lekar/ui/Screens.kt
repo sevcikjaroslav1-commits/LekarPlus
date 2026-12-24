@@ -172,7 +172,12 @@ fun EmergencyScreen() {
     val dutyNow = remember(pharm, App.duties, now) { pharm.filter { it.dutyNow(now) != null || it.hours?.nonstop == true } }
     val later = remember(pharm, App.duties, now) { pharm.filter { it.dutyNow(now) == null && it.dutyToday(now) != null } }
     val openNow = remember(pharm, App.duties, now) { pharm.filter { it !in dutyNow && it.openNow(now) } }
-    val er = remember(App.places, App.center) { App.sorted(App.places.filter { !it.isPharmacy && it.emergency }) }
+    // nemocnice s urgentným príjmom; ak ho pri najbližších nepoznáme, aspoň najbližšie nemocnice
+    val er = remember(App.places, App.center) {
+        val h = App.sorted(App.places.filter { !it.isPharmacy })
+        val e = h.filter { it.emergency }
+        if (App.center != null && (e.isEmpty() || App.dist(e[0])!! > 40)) h.take(3) else e
+    }
     val ask = rememberLocationRequest(onDenied = { Device.locationDenied(ctx) })
     val known = App.center != null
     val top = if (known) dutyNow.firstOrNull() ?: openNow.firstOrNull() ?: later.firstOrNull() else null
@@ -196,7 +201,9 @@ fun EmergencyScreen() {
             val restLater = (later - top).filterNotNull().take(3)
             if (restLater.isNotEmpty()) item { Section(tr("Dnes ešte slúžia", "On duty later today")) }
             items(restLater, key = { "l" + it.id }) { PlaceCard(it, now) }
-            if (er.isNotEmpty()) item { Section(tr("Nemocnice s urgentným príjmom", "Hospitals with an emergency department")) }
+            if (er.isNotEmpty()) item {
+                Section(if (er.all { it.emergency }) tr("Nemocnice s urgentným príjmom", "Hospitals with an emergency department") else tr("Najbližšie nemocnice", "Nearest hospitals"))
+            }
             items(er.take(if (known) 2 else 5), key = { "h" + it.id }) { PlaceCard(it, now) }
             val restOpen = (openNow - top).filterNotNull().take(if (known) 5 else 0)
             if (restOpen.isNotEmpty()) item { Section(tr("Ďalšie otvorené lekárne", "Other open pharmacies")) }

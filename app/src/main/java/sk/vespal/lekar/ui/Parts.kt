@@ -105,7 +105,7 @@ fun PlaceIcon(kind: Kind, strong: Boolean, size: Dp = 38.dp) {
     ) {
         Canvas(Modifier.size(size * 0.62f)) {
             val c = if (strong) Color.White else main
-            if (kind == Kind.PHARMACY) drawCross(c) else drawH(c, size.minDimension * 1.15f)
+            if (kind == Kind.PHARMACY) drawCross(c) else drawH(c, this.size.minDimension * 1.15f)
         }
     }
 }
