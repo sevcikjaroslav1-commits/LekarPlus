@@ -1,6 +1,6 @@
 # Lekár – podklady pre Google Play
 
-**Názov (max 30):** Lekár – lekárne a nemocnice
+**Názov (max 30):** Lekár
 
 **Krátky popis (max 80):** Najbližšia lekáreň s pohotovosťou a nemocnica na Slovensku. Zavolaj a choď.
 
