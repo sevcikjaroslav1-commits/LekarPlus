@@ -63,6 +63,7 @@ tap("50 km", wait=8); shot("7-50km")
 tap("Zmeniť")
 shot("8-kde-hladat")
 tap("Celé Slovensko", last=True, wait=12); shot("9-cele-slovensko")
+tap("Nemocnice", wait=10); shot("10-cele-slovensko-nemocnice")
 log = adb("logcat", "-d", "-t", "6000")
 (OUT / "log.txt").write_bytes(log)
 if b"FATAL EXCEPTION" in log:
