@@ -1,4 +1,4 @@
-{"updated":"2026-12-30T11:55",
+{"updated":"2026-12-30T22:08",
 "source":"e-VÚC",
 "places":[
 {"id":"v121393","n":"UNIVERZITNÁ lekáreň","la":48.155186,"lo":17.154856,"c":"Bratislava-Ružinov","a":"Ružinovská 4813/12","k":"BA","w":"https://www.e-vuc.sk/bsk/zdravotnictvo/lekarne-a-vydajne-zp/bratislava-ii/univerzitna-lekaren.html?page_id=121393","t":"l"},
@@ -24,7 +24,7 @@
 {"id":"v64470","n":"Lekáreň BENU","la":49.082521,"lo":19.62049,"c":"Liptovský Mikuláš","a":"OC STOP SHOP,  1.mája 4531/41","k":"ZA","w":"https://www.e-vuc.sk/zsk/zdravotnictvo/lekarne-a-vydajne-zdravotnickych-pomocok/liptovsky-mikulas/lekaren-benu.html?page_id=64470","t":"l"},
 {"id":"v64824","n":"Lekáreň BENU","la":48.749724,"lo":17.572329,"c":"Myjava","a":"HM Tesco,  Viestova 1301/5","k":"TN","w":"https://www.e-vuc.sk/tsk/zdravotnictvo/lekarne-a-vydajne-zdravotnickych-pomocok/myjava/lekaren-benu.html?page_id=64824","t":"l"},
 {"id":"v76975","n":"Lekáreň VITALIS","la":48.389053,"lo":17.586419,"c":"Trnava","a":"Ulica Trhová 7435/4","k":"TT","w":"https://www.e-vuc.sk/ttsk/zdravotnictvo/lekarne-a-vydajne-zp/trnava/lekaren-vitalis.html?page_id=76975","t":"l","u":1},
-{"id":"v77313","n":"Lekáreň GARANT","la":47.985715,"lo":17.628656,"c":"Dunajská Streda","a":"Ulica Jánosa Esterházyho 6034/5","k":"TT","w":"https://www.e-vuc.sk/ttsk/zdravotnictvo/lekarne-a-vydajne-zp/dunajska-streda/lekaren-garant.html?page_id=77313","t":"l","u":1},
+{"id":"v77313","n":"Lekáreň GARANT","la":47.985711,"lo":17.628658,"c":"Dunajská Streda","a":"Ulica Jánosa Esterházyho 6034/5","k":"TT","w":"https://www.e-vuc.sk/ttsk/zdravotnictvo/lekarne-a-vydajne-zp/dunajska-streda/lekaren-garant.html?page_id=77313","t":"l","u":1},
 {"id":"v78041","n":"Lekáreň NA ZÁPADE","la":48.955292,"lo":20.536136,"c":"Spišská Nová Ves","a":"Hutnícka 3039/20","k":"KE","w":"https://www.e-vuc.sk/ksk/lekarne-a-vydajne-zp/spisska-nova-ves/lekaren-na-zapade.html?page_id=78041","t":"l"},
 {"id":"v78235","n":"Lekáreň TORYSKÁ","la":48.713603,"lo":21.2311,"c":"Košice-Západ","a":"Toryská 275/1","k":"KE","w":"https://www.e-vuc.sk/ksk/lekarne-a-vydajne-zp/kosice-ii/lekaren-toryska.html?page_id=78235","t":"l"},
 {"id":"v78414","n":"Lekáreň ALOSA","la":48.623679,"lo":21.719064,"c":"Trebišov","a":"Berehovská 3950/30","k":"KE","w":"https://www.e-vuc.sk/ksk/lekarne-a-vydajne-zp/trebisov/lekaren-alosa.html?page_id=78414","t":"l"},
